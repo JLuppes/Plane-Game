@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Designer - Plane-Game</title>
+    <style>
+      td {
+        border: 1px solid #ccc;
+      }
+      .tab {
+        overflow: hidden;
+        border: 1px solid #ccc;
+        background-color: #f1f1f1;
+      }
+
+      .tab button {
+        background-color: inherit;
+        float: left;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: 14px 16px;
+        transition: 0.3s;
+      }
+
+      .tab button:hover {
+        background-color: #ddd;
+      }
+
+      .tab button.active {
+        background-color: #ccc;
+      }
+
+      .tabcontent {
+        display: none;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-top: none;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: row;
+      }
+
+      .leftCol {
+        flex-grow: 1;
+      }
+      .rightCol {
+        flex-grow: 6;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .spriteSheet {
+        max-width: 15em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button type="button" onclick="resetData()">Reset From Files</button>
+      <div class="container">
+        <div class="column leftCol">
+          <div class="tab">
+            <button class="tablinks" onclick="openEditorTab(event, 'gameInfo')">
+              Game Info
+            </button>
+            <button class="tablinks" onclick="openEditorTab(event, 'powerups')">
+              Custom PowerUps
+            </button>
+            <button class="tablinks" onclick="openEditorTab(event, 'enemies')">
+              Custom Enemies
+            </button>
+          </div>
+
+          <div id="gameInfo" class="tabcontent">
+            <h2>Custom Game Info Data:</h2>
+            <div id="gameInfoData"></div>
+            <br />
+            <hr />
+            <br />
+            <button onclick="copyToClipboard('gameInfoOutput')">
+              Copy to Clipboard
+            </button>
+            <br />
+            <textarea
+              readonly
+              cols="80"
+              rows="20"
+              id="gameInfoOutput"
+            ></textarea>
+          </div>
+          <div id="powerups" class="tabcontent">
+            <h2>Custom PowerUp Data:</h2>
+            <div id="powerupData"></div>
+            <br />
+            <hr />
+            <br />
+            <button onclick="copyToClipboard('powerupsOutput')">
+              Copy to Clipboard
+            </button>
+            <br />
+            <textarea
+              readonly
+              cols="80"
+              rows="20"
+              id="powerupsOutput"
+            ></textarea>
+          </div>
+          <div id="enemies" class="tabcontent">
+            <h2>Custom Enemies Data:</h2>
+            <div id="enemiesData"></div>
+            <br />
+            <hr />
+            <br />
+            <button onclick="copyToClipboard('enemiesOutput')">
+              Copy to Clipboard
+            </button>
+            <br />
+            <textarea
+              readonly
+              cols="80"
+              rows="20"
+              id="enemiesOutput"
+            ></textarea>
+          </div>
+        </div>
+        <div class="column rightCol">
+          <h2>Sprite Sheets:</h2>
+          <h3>general</h3>
+          <img class="spriteSheet" src="./sprites/general.png" alt="" />
+          <h3>ships</h3>
+          <img class="spriteSheet" src="./sprites/ships.png" alt="" />
+          <h3>input</h3>
+          <img class="spriteSheet" src="./sprites/input.png" alt="" />
+          <h3>emojis</h3>
+          <img class="spriteSheet" src="./sprites/emojis.png" alt="" />
+        </div>
+      </div>
+    </main>
+    <script>
+      const tagDivider = "$$";
+      const gameInfoDataDiv = document.getElementById("gameInfoData");
+      const powerupDataDiv = document.getElementById("powerupData");
+      const enemiesDataDiv = document.getElementById("enemiesData");
+      let numPowerups = 0;
+      let numEnemies = 0;
+
+      let types = [];
+
+      async function getData(dataUrl) {
+        const jsonData = await fetch(dataUrl)
+          .then((response) => response.json())
+          .then((data) => data)
+          // .then((data) => JSON.stringify(data, null, 2))
+          .catch((e) => {
+            console.log("Fetch json failed!");
+            console.log(e);
+          });
+        return jsonData;
+      }
+
+      function buildForm(data, el, type) {
+        const typeObject = types.find((t) => t.type == type);
+        const typeFields = typeObject.fields;
+
+        const newForm = document.createElement("form");
+        const newFormId = type + "-form";
+        newForm.id = newFormId;
+
+        for (let objectNumber = 0; objectNumber < data.length; objectNumber++) {
+          const objectLabelText =
+            type == "gameInfo"
+              ? "Game Info"
+              : typeObject.name + " #" + objectNumber;
+          const newObjectLabel = document.createElement("h3");
+          newObjectLabel.textContent = objectLabelText;
+          newForm.append(newObjectLabel);
+
+          const newTable = document.createElement("table");
+          newTableId = type + "-" + objectNumber + "-table";
+          newTable.id = newTableId;
+
+          const tableHeaderRow = document.createElement("tr");
+          const propertyHeader = document.createElement("th");
+          propertyHeader.textContent = "Property";
+          tableHeaderRow.append(propertyHeader);
+          const valueHeader = document.createElement("th");
+          valueHeader.textContent = "Value";
+          tableHeaderRow.append(valueHeader);
+          newTable.append(tableHeaderRow);
+          newForm.append(newTable);
+
+          const currentObject = data[objectNumber];
+          const objTag = tagDivider + objectNumber;
+
+          for (let i = 0; i < typeFields.length; i++) {
+            const fieldRow = document.createElement("tr");
+            const fieldRowName = document.createElement("td");
+            fieldRow.append(fieldRowName);
+            const fieldRowValue = document.createElement("td");
+            fieldRow.append(fieldRowValue);
+
+            const thisField = typeFields[i];
+            const newLabel = document.createElement("label");
+            newLabel.textContent = thisField.name + ": ";
+
+            const newField = document.createElement("input");
+            newField.name = thisField.name + objTag;
+            if (thisField.type == "number") {
+              newField.type = "number";
+              newField.value =
+                currentObject[thisField.name] || thisField.default || null;
+              if (newField.constraints) {
+                newField.max = thisField.constraints.max || null;
+                newField.min = thisField.constraints.min || null;
+              }
+            } else if (thisField.type == "boolean") {
+              const trueRadio = document.createElement("input");
+              trueRadio.type = "radio";
+              trueRadio.name = thisField.name + objTag;
+              trueRadio.value = "true";
+              if (currentObject[thisField.name] == true) {
+                trueRadio.checked = "checked";
+              }
+              const falseRadio = document.createElement("input");
+              falseRadio.type = "radio";
+              falseRadio.name = thisField.name + objTag;
+              falseRadio.value = "false";
+              if (currentObject[thisField.name] == false) {
+                falseRadio.checked = "checked";
+              }
+              const nullRadio = document.createElement("input");
+              nullRadio.type = "radio";
+              nullRadio.name = thisField.name + objTag;
+              nullRadio.value = "null";
+              if (currentObject[thisField.name] == null) {
+                nullRadio.checked = "checked";
+              }
+
+              fieldRowValue.append(trueRadio);
+              fieldRowValue.append("true");
+              fieldRowValue.append(falseRadio);
+              fieldRowValue.append("false");
+              fieldRowValue.append(nullRadio);
+              fieldRowValue.append("null");
+            } else {
+              newField.type = "text";
+              newField.value =
+                currentObject[thisField.name] || thisField.default || null;
+            }
+            let newFieldId = type + "-" + thisField.name;
+
+            newField["obj-group"] = objectNumber;
+
+            newField.id = newFieldId;
+            newLabel.htmlFor = newFieldId;
+
+            fieldRowName.append(newLabel);
+            if (thisField.type != "boolean") {
+              fieldRowValue.append(newField);
+            }
+            newTable.append(fieldRow);
+          }
+        }
+
+        const newSubmitButton = document.createElement("button");
+        newSubmitButton.type = "submit";
+        newSubmitButton.textContent = "Save File";
+        // newForm.append(newSubmitButton);
+        newSubmitButton.addEventListener("submit", updateOutput);
+        el.append(newForm);
+        newForm.addEventListener("change", updateOnChange);
+        updateOutput(newFormId);
+        return newForm;
+      }
+
+      function updateOnChange(e) {
+        e.preventDefault();
+        const formId = e.currentTarget.id;
+        updateOutput(formId);
+      }
+
+      function updateOutput(formId) {
+        const targetOutputId =
+          formId.substring(0, formId.length - 5) + "Output";
+        outputJson(formId, targetOutputId);
+      }
+
+      async function getTypesData() {
+        let data = await getData("./typeInfo.json");
+        types = data;
+        return data;
+      }
+      let gameInfoForm;
+      async function getGameInfoData() {
+        if (typeof gameInfoForm == "object") gameInfoForm.remove();
+        let data = await getData("./custom/customGameInfo.json");
+        gameInfoForm = buildForm(data, gameInfoDataDiv, "gameInfo");
+      }
+      let powerupDataForm;
+      async function getPowerupData() {
+        if (typeof powerupDataForm == "object") powerupDataForm.remove();
+        let data = await getData("./custom/customPowerups.json");
+        powerupDataForm = buildForm(data, powerupDataDiv, "powerups");
+      }
+      let enemyDataForm;
+      async function getEnemyData() {
+        if (typeof enemyDataForm == "object") enemyDataForm.remove();
+        let data = await getData("./custom/customEnemies.json");
+        enemyDataForm = buildForm(data, enemiesDataDiv, "enemies");
+      }
+      document.addEventListener("DOMContentLoaded", resetData);
+      function resetData() {
+        getTypesData();
+        getGameInfoData();
+        getPowerupData();
+        getEnemyData();
+      }
+
+      function outputJson(formToConvert, outputId) {
+        let objectToConvert = document.getElementById(formToConvert);
+        let listOfObjects = [];
+        for (let i = 0; i < objectToConvert.elements.length; i++) {
+          let element = objectToConvert.elements[i];
+          if (element.type !== "submit") {
+            if (element.value != null && element.value != "null") {
+              let thisObjNameParts = element.name.split(tagDivider);
+              if (thisObjNameParts.length > 1) {
+                let thisObjName = thisObjNameParts[0];
+                let thisObjNumber = thisObjNameParts[1];
+                if (listOfObjects.length < parseInt(thisObjNumber) + 1) {
+                  listOfObjects.push({});
+                }
+                let thisValue = element.value;
+
+                if (thisValue == "true") thisValue = true;
+                if (thisValue == "false") thisValue = false;
+                if (thisValue == "null") thisValue = null;
+
+                if (typeof thisValue == "boolean") {
+                  if (element.checked)
+                    listOfObjects[thisObjNumber][thisObjName] = thisValue;
+                } else {
+                  if (thisValue != null && thisValue != "") {
+                    listOfObjects[thisObjNumber][thisObjName] = thisValue;
+                  }
+                }
+              }
+            }
+          }
+        }
+        let jsonData = JSON.stringify(listOfObjects);
+        let outputEl = document.getElementById(outputId);
+        let outputData = "";
+        outputEl.innerText = jsonData;
+      }
+
+      function copyToClipboard(outputId) {
+        const outputToCopy = document.getElementById(outputId).textContent;
+        navigator.clipboard.writeText(outputToCopy);
+        console.log("Copied this output:");
+        console.log(outputToCopy);
+      }
+    </script>
+    <script>
+      function openEditorTab(evt, tabName) {
+        let i, tabcontent, tablinks;
+
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].style.display = "none";
+        }
+
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        document.getElementById(tabName).style.display = "block";
+        if (evt) {
+          evt.currentTarget.className += " active";
+        }
+      }
+      openEditorTab(event, "gameInfo");
+    </script>
+  </body>
+</html>
