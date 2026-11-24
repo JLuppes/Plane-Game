@@ -1,0 +1,39 @@
+[
+  {
+    "type": "gameInfo",
+    "name": "Game Info",
+    "fields": [
+      { "name": "gameName", "type": "string", "default": "Plane Game" },
+      { "name": "authorName", "type": "string", "default": "Friendo Dunwoody" },
+      {
+        "name": "age",
+        "type": "number",
+        "default": 99,
+        "constraints": { "min": 1, "max": 99 }
+      }
+    ]
+  },
+  {
+    "type": "powerups",
+    "name": "Power Up",
+    "fields": [
+      { "name": "name", "type": "string" },
+      { "name": "powerLevel", "type": "number" },
+      { "name": "frame", "type": "number" },
+      { "name": "spriteSheet", "type": "string" },
+      { "name": "autoUse", "type": "boolean" },
+      { "name": "gamePropertyOverwrites", "type": "object" },
+      { "name": "gamePropertyMultipliers", "type": "object" },
+      { "name": "gamePropertyAdditions", "type": "object" },
+      { "name": "duration", "type": "number" }
+    ]
+  },
+  {
+    "type": "enemies",
+    "name": "Enemy",
+    "fields": [
+      { "name": "enemyName", "type": "string" },
+      { "name": "otherstuff", "type": "string" }
+    ]
+  }
+]
