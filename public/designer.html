@@ -72,7 +72,12 @@
             <button class="tablinks" onclick="openEditorTab(event, 'enemies')">
               Custom Enemies
             </button>
-            <button class="tablinks reset-tab" onclick="resetData()">Load Data From Files</button>
+            <button class="tablinks reset-tab" onclick="emptyData()">
+              Clear Data
+            </button>
+            <button class="tablinks reset-tab" onclick="resetData()">
+              Load Data
+            </button>
           </div>
 
           <div id="gameInfo" class="tabcontent">
@@ -173,6 +178,10 @@
         const newFormId = type + "-form";
         newForm.id = newFormId;
         dataCounts[type + "-form"] = 0;
+
+        if (type == "gameInfo" && Object.keys(previousData).length == 0) {
+          addNewObjectBuilder();
+        }
 
         function addNewObjectBuilder() {
           let objectNumber = dataCounts[type + "-form"];
@@ -378,7 +387,7 @@
         ) {
           addNewObjectBuilder(objectNumber);
         }
-        el.innerHTML = ""
+        el.innerHTML = "";
         el.append(newForm);
         newForm.addEventListener("change", updateOnChange);
         updateOutput(newFormId);
@@ -435,16 +444,29 @@
       document.addEventListener("DOMContentLoaded", startUpData);
       async function startUpData() {
         await getTypesData();
-        await getGameInfoData();
+        gameInfoForm = buildForm({}, gameInfoDataDiv, "gameInfo");
         powerupDataForm = await buildForm({}, powerupDataDiv, "powerups");
         enemyDataForm = await buildForm({}, enemiesDataDiv, "enemies");
       }
 
+      async function emptyData() {
+        // gameInfoForm = buildForm(data, gameInfoDataDiv, "gameInfo");
+        const shouldEmpty = confirm("Empty data from all forms?");
+        if (shouldEmpty) {
+          gameInfoForm = buildForm({}, gameInfoDataDiv, "gameInfo");
+          powerupDataForm = buildForm({}, powerupDataDiv, "powerups");
+          enemyDataForm = buildForm({}, enemiesDataDiv, "enemies");
+        }
+      }
+
       async function resetData() {
-        await getTypesData();
-        await getGameInfoData();
-        await getPowerupData();
-        await getEnemyData();
+        const shouldReset = confirm("Reset data from custom files?");
+        if (shouldReset) {
+          await getTypesData();
+          await getGameInfoData();
+          await getPowerupData();
+          await getEnemyData();
+        }
       }
 
       function outputJson(formToConvert, outputId) {
