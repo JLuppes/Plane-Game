@@ -472,7 +472,12 @@
                   const objPropertyTarget = objParts[1];
                   if (objectToSetPropertyIn[objGroup] == undefined)
                     objectToSetPropertyIn[objGroup] = {};
-                  let newObjForGameProps = {};
+                  try {
+                    const floatValue = parseFloat(thisValue);
+                    if (!isNaN(floatValue)) thisValue = floatValue;
+                    else if (!isNaN(thisValue.parseInt()))
+                      thisValue = thisValue.parseInt();
+                  } catch (e) {}
                   objectToSetPropertyIn[objGroup][objPropertyTarget] =
                     thisValue;
                 } else if (thisValue.toString().includes(",")) {
