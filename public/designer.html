@@ -452,7 +452,8 @@
         for (let i = 0; i < objectToConvert.elements.length; i++) {
           let element = objectToConvert.elements[i];
           if (element.type !== "submit") {
-            if (element.value != null && element.value != "null") {
+            let thisValue = element.value;
+            if (thisValue != null && thisValue != "null") {
               let thisObjNameParts = element.name.split(tagDivider);
               if (thisObjNameParts.length > 1) {
                 let thisObjName = thisObjNameParts[0];
@@ -460,7 +461,6 @@
                 if (listOfObjects.length < parseInt(thisObjNumber) + 1) {
                   listOfObjects.push({});
                 }
-                let thisValue = element.value;
 
                 if (thisValue == "true") thisValue = true;
                 if (thisValue == "false") thisValue = false;
@@ -476,10 +476,27 @@
                   let newObjForGameProps = {};
                   objectToSetPropertyIn[objGroup][objPropertyTarget] =
                     thisValue;
+                } else if (thisValue.toString().includes(",")) {
+                  let newList = thisValue.split(",");
+                  newList = newList.map((item) => {
+                    try {
+                      return parseFloat(item);
+                    } catch {
+                      return item;
+                    }
+                  });
+                  objectToSetPropertyIn[thisObjName] = newList;
                 } else if (typeof thisValue == "boolean") {
                   if (element.checked)
                     objectToSetPropertyIn[thisObjName] = thisValue;
                 } else {
+                  try {
+                    const floatValue = parseFloat(thisValue);
+                    if (!isNaN(floatValue)) thisValue = floatValue;
+                    else if (!isNaN(thisValue.parseInt()))
+                      thisValue = thisValue.parseInt();
+                  } catch (e) {}
+
                   if (thisValue != null && thisValue != "") {
                     objectToSetPropertyIn[thisObjName] = thisValue;
                   }
