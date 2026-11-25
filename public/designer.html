@@ -60,7 +60,6 @@
   </head>
   <body>
     <main>
-      <button type="button" onclick="resetData()">Reset From Files</button>
       <div class="container">
         <div class="column leftCol">
           <div class="tab">
@@ -73,6 +72,7 @@
             <button class="tablinks" onclick="openEditorTab(event, 'enemies')">
               Custom Enemies
             </button>
+            <button class="tablinks reset-tab" onclick="resetData()">Load Data From Files</button>
           </div>
 
           <div id="gameInfo" class="tabcontent">
@@ -378,12 +378,7 @@
         ) {
           addNewObjectBuilder(objectNumber);
         }
-
-        const newSubmitButton = document.createElement("button");
-        newSubmitButton.type = "submit";
-        newSubmitButton.textContent = "Save File";
-        // newForm.append(newSubmitButton);
-        newSubmitButton.addEventListener("submit", updateOutput);
+        el.innerHTML = ""
         el.append(newForm);
         newForm.addEventListener("change", updateOnChange);
         updateOutput(newFormId);
@@ -437,12 +432,19 @@
         let data = await getData("./custom/customEnemies.json");
         enemyDataForm = buildForm(data, enemiesDataDiv, "enemies");
       }
-      document.addEventListener("DOMContentLoaded", resetData);
-      function resetData() {
-        getTypesData();
-        getGameInfoData();
-        getPowerupData();
-        getEnemyData();
+      document.addEventListener("DOMContentLoaded", startUpData);
+      async function startUpData() {
+        await getTypesData();
+        await getGameInfoData();
+        powerupDataForm = await buildForm({}, powerupDataDiv, "powerups");
+        enemyDataForm = await buildForm({}, enemiesDataDiv, "enemies");
+      }
+
+      async function resetData() {
+        await getTypesData();
+        await getGameInfoData();
+        await getPowerupData();
+        await getEnemyData();
       }
 
       function outputJson(formToConvert, outputId) {
