@@ -83,10 +83,6 @@
           <div id="gameInfo" class="tabcontent">
             <h2>Custom Game Info Data:</h2>
             <button onclick="getGameInfoData()">Load From Files</button>
-            <div id="gameInfoData"></div>
-            <br />
-            <hr />
-            <br />
             <button onclick="copyToClipboard('gameInfoOutput')">
               Copy to Clipboard
             </button>
@@ -94,17 +90,17 @@
             <textarea
               readonly
               cols="80"
-              rows="20"
+              rows="6"
               id="gameInfoOutput"
             ></textarea>
+            <br />
+            <hr />
+            <br />
+            <div id="gameInfoData"></div>
           </div>
           <div id="powerups" class="tabcontent">
             <h2>Custom PowerUp Data:</h2>
             <button onclick="getPowerupData()">Load From Files</button>
-            <div id="powerupData"></div>
-            <br />
-            <hr />
-            <br />
             <button onclick="copyToClipboard('powerupsOutput')">
               Copy to Clipboard
             </button>
@@ -112,17 +108,17 @@
             <textarea
               readonly
               cols="80"
-              rows="20"
+              rows="10"
               id="powerupsOutput"
             ></textarea>
+            <br />
+            <hr />
+            <br />
+            <div id="powerupData"></div>
           </div>
           <div id="enemies" class="tabcontent">
             <h2>Custom Enemies Data:</h2>
             <button onclick="getEnemyData()">Load From Files</button>
-            <div id="enemiesData"></div>
-            <br />
-            <hr />
-            <br />
             <button onclick="copyToClipboard('enemiesOutput')">
               Copy to Clipboard
             </button>
@@ -130,21 +126,41 @@
             <textarea
               readonly
               cols="80"
-              rows="20"
+              rows="10"
               id="enemiesOutput"
             ></textarea>
+            <br />
+            <hr />
+            <br />
+            <div id="enemiesData"></div>
           </div>
         </div>
         <div class="column rightCol">
           <h2>Sprite Sheets:</h2>
           <h3>general</h3>
-          <img class="spriteSheet" src="./sprites/general.png" alt="sprite sheet image named general" />
+          <img
+            class="spriteSheet"
+            src="./sprites/general.png"
+            alt="sprite sheet image named general"
+          />
           <h3>ships</h3>
-          <img class="spriteSheet" src="./sprites/ships.png" alt="sprite sheet image named ships" />
+          <img
+            class="spriteSheet"
+            src="./sprites/ships.png"
+            alt="sprite sheet image named ships"
+          />
           <h3>input</h3>
-          <img class="spriteSheet" src="./sprites/input.png" alt="sprite sheet image named input" />
+          <img
+            class="spriteSheet"
+            src="./sprites/input.png"
+            alt="sprite sheet image named input"
+          />
           <h3>emojis</h3>
-          <img class="spriteSheet" src="./sprites/emojis.png" alt="sprite sheet image named emojis" />
+          <img
+            class="spriteSheet"
+            src="./sprites/emojis.png"
+            alt="sprite sheet image named emojis"
+          />
         </div>
       </div>
     </main>
@@ -391,10 +407,6 @@
           addNewObjectBuilder(objectNumber);
         }
         el.innerHTML = "";
-        el.append(newForm);
-        newForm.addEventListener("change", updateOnChange);
-        updateOutput(newFormId);
-
         if (type != "gameInfo") {
           const addNewObjectButton = document.createElement("button");
           addNewObjectButton.textContent = "Add New Object";
@@ -403,8 +415,11 @@
             addNewObjectBuilder();
             updateOutput(newFormId);
           });
-          newForm.parentNode.append(addNewObjectButton);
+          el.append(addNewObjectButton);
         }
+        el.append(newForm);
+        newForm.addEventListener("change", updateOnChange);
+        updateOutput(newFormId);
 
         return newForm;
       }
