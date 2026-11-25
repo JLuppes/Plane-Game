@@ -369,7 +369,6 @@
             }
             newTable.append(fieldRow);
           }
-          // dataCounts[type + "-form"]++
         }
 
         for (
@@ -505,10 +504,10 @@
             }
           }
         }
-        let jsonData = JSON.stringify(listOfObjects, null, "\t");
+        let jsonData = JSON.stringify(listOfObjects, null, 2);
         let outputEl = document.getElementById(outputId);
         let outputData = "";
-        outputEl.innerText = jsonData;
+        outputEl.innerHTML = jsonData;
       }
 
       function copyToClipboard(outputId) {
