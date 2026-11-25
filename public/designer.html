@@ -295,6 +295,9 @@
               const newTooltipText = document.createElement("span");
               newTooltipText.classList.add("tooltiptext");
               newTooltipText.textContent = thisField.info;
+              if (thisField.default && thisField.default.length > 0) {
+                newTooltipText.textContent += "\nDefault: " + thisField.default;
+              }
               newLabel.classList.add("tooltip");
               newLabel.append(newTooltipText);
             }
