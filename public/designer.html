@@ -142,6 +142,7 @@
     </main>
     <script>
       const tagDivider = "$$";
+      const objDivider = "%%";
       const gameInfoDataDiv = document.getElementById("gameInfoData");
       const powerupDataDiv = document.getElementById("powerupData");
       const enemiesDataDiv = document.getElementById("enemiesData");
@@ -162,15 +163,20 @@
         return jsonData;
       }
 
-      function buildForm(data, el, type) {
+      let dataCounts = {};
+      function buildForm(previousData, el, type) {
         const typeObject = types.find((t) => t.type == type);
         const typeFields = typeObject.fields;
+        const gameProperties = [];
 
         const newForm = document.createElement("form");
         const newFormId = type + "-form";
         newForm.id = newFormId;
+        dataCounts[type + "-form"] = 0;
 
-        for (let objectNumber = 0; objectNumber < data.length; objectNumber++) {
+        function addNewObjectBuilder() {
+          let objectNumber = dataCounts[type + "-form"];
+          dataCounts[type + "-form"]++;
           const objectLabelText =
             type == "gameInfo"
               ? "Game Info"
@@ -193,7 +199,10 @@
           newTable.append(tableHeaderRow);
           newForm.append(newTable);
 
-          const currentObject = data[objectNumber];
+          const previousDataExists = objectNumber < previousData.length;
+          const currentObject = previousDataExists
+            ? previousData[objectNumber]
+            : {};
           const objTag = tagDivider + objectNumber;
 
           for (let i = 0; i < typeFields.length; i++) {
@@ -207,16 +216,112 @@
             const newLabel = document.createElement("label");
             newLabel.textContent = thisField.name + ": ";
 
-            const newField = document.createElement("input");
+            let newField = document.createElement("input");
             newField.name = thisField.name + objTag;
             if (thisField.type == "number") {
               newField.type = "number";
-              newField.value =
-                currentObject[thisField.name] || thisField.default || null;
+              let fieldPresent =
+                currentObject[thisField.name] ||
+                currentObject[thisField.name] == 0 ||
+                currentObject[thisField.name] == false ||
+                currentObject[thisField.name] == "false";
+              newField.value = fieldPresent
+                ? currentObject[thisField.name]
+                : thisField.default || null;
               if (newField.constraints) {
                 newField.max = thisField.constraints.max || null;
                 newField.min = thisField.constraints.min || null;
               }
+            } else if (thisField.type == "object") {
+              // OBJECT TIME /////////////////
+              newField = document.createElement("div");
+              let newPropertyTable = document.createElement("table");
+              newField.append(newPropertyTable);
+              for (thisCurrentProperty in currentObject[thisField.name]) {
+                let currentValue =
+                  currentObject[thisField.name][thisCurrentProperty];
+                let thisType = typeof currentValue;
+                addNewPropertyToObject(
+                  thisCurrentProperty,
+                  thisType,
+                  currentValue,
+                );
+              }
+
+              function addNewPropertyToObject(
+                newPropName = "",
+                newPropType = "",
+                currentValue = null,
+              ) {
+                const newPropertyItem = document.createElement("tr");
+                let newPropertyListItemNameArea = document.createElement("td");
+                let newPropertyListItemValueArea = document.createElement("td");
+                let newPropertyListItemValueInput =
+                  document.createElement("input");
+
+                // property select
+                let newPropertyListItemNameSelect =
+                  document.createElement("select");
+                let propertyOptions = types.find(
+                  (t) => t.type == "gameProperties",
+                ).fields;
+                for (thisProperty in propertyOptions) {
+                  let newPropertyOption = document.createElement("option");
+                  newPropertyOption.textContent =
+                    propertyOptions[thisProperty].name;
+                  newPropertyOption.value = propertyOptions[thisProperty].name;
+                  if (newPropertyOption.value == newPropName) {
+                    newPropertyOption.selected = true;
+                  }
+                  newPropertyListItemNameSelect.append(newPropertyOption);
+                }
+                newPropertyListItemNameArea.append(
+                  newPropertyListItemNameSelect,
+                );
+
+                if (newPropType == "number") {
+                  newPropertyListItemValueInput.type = "number";
+                  newPropertyListItemValueInput.value = currentValue;
+                } else if (newPropType == "text" || true) {
+                  newPropertyListItemValueInput.type = "text";
+                  newPropertyListItemValueInput.value = currentValue;
+                }
+
+                newPropertyListItemValueInput.id =
+                  thisField.name +
+                  objDivider +
+                  newPropertyListItemNameSelect.value +
+                  objTag;
+                newPropertyListItemValueInput.name =
+                  thisField.name +
+                  objDivider +
+                  newPropertyListItemNameSelect.value +
+                  objTag;
+
+                newPropertyListItemValueArea.append(
+                  newPropertyListItemValueInput,
+                );
+                newPropertyItem.append(newPropertyListItemNameArea);
+                newPropertyItem.append(newPropertyListItemValueArea);
+                newPropertyTable.append(newPropertyItem);
+
+                newPropertyListItemNameSelect.onchange = () => {
+                  newPropertyListItemValueInput.name =
+                    thisField.name +
+                    objDivider +
+                    newPropertyListItemNameSelect.value +
+                    objTag;
+                };
+              }
+              let newPropertyButton = document.createElement("button");
+              newPropertyButton.textContent = "+";
+              newPropertyButton.addEventListener("click", (e) => {
+                e.preventDefault();
+                addNewPropertyToObject();
+              });
+              newField.append(newPropertyButton);
+              // newField.type = "text"
+              // newField.value = "object lol"
             } else if (thisField.type == "boolean") {
               const trueRadio = document.createElement("input");
               trueRadio.type = "radio";
@@ -249,7 +354,7 @@
             } else {
               newField.type = "text";
               newField.value =
-                currentObject[thisField.name] || thisField.default || null;
+                currentObject[thisField["name"]] || thisField.default || null;
             }
             let newFieldId = type + "-" + thisField.name;
 
@@ -264,6 +369,15 @@
             }
             newTable.append(fieldRow);
           }
+          // dataCounts[type + "-form"]++
+        }
+
+        for (
+          let objectNumber = 0;
+          objectNumber < previousData.length;
+          objectNumber++
+        ) {
+          addNewObjectBuilder(objectNumber);
         }
 
         const newSubmitButton = document.createElement("button");
@@ -274,6 +388,18 @@
         el.append(newForm);
         newForm.addEventListener("change", updateOnChange);
         updateOutput(newFormId);
+
+        if (type != "gameInfo") {
+          const addNewObjectButton = document.createElement("button");
+          addNewObjectButton.textContent = "Add New Object";
+          addNewObjectButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            addNewObjectBuilder();
+            updateOutput(newFormId);
+          });
+          newForm.parentNode.append(addNewObjectButton);
+        }
+
         return newForm;
       }
 
@@ -290,9 +416,9 @@
       }
 
       async function getTypesData() {
-        let data = await getData("./typeInfo.json");
-        types = data;
-        return data;
+        let typesData = await getData("./typeInfo.json");
+        types = typesData;
+        return typesData;
       }
       let gameInfoForm;
       async function getGameInfoData() {
@@ -340,19 +466,29 @@
                 if (thisValue == "false") thisValue = false;
                 if (thisValue == "null") thisValue = null;
 
-                if (typeof thisValue == "boolean") {
+                let objectToSetPropertyIn = listOfObjects[thisObjNumber];
+                if (thisObjName.includes(objDivider)) {
+                  let objParts = thisObjName.split(objDivider);
+                  const objGroup = objParts[0];
+                  const objPropertyTarget = objParts[1];
+                  if (objectToSetPropertyIn[objGroup] == undefined)
+                    objectToSetPropertyIn[objGroup] = {};
+                  let newObjForGameProps = {};
+                  objectToSetPropertyIn[objGroup][objPropertyTarget] =
+                    thisValue;
+                } else if (typeof thisValue == "boolean") {
                   if (element.checked)
-                    listOfObjects[thisObjNumber][thisObjName] = thisValue;
+                    objectToSetPropertyIn[thisObjName] = thisValue;
                 } else {
                   if (thisValue != null && thisValue != "") {
-                    listOfObjects[thisObjNumber][thisObjName] = thisValue;
+                    objectToSetPropertyIn[thisObjName] = thisValue;
                   }
                 }
               }
             }
           }
         }
-        let jsonData = JSON.stringify(listOfObjects);
+        let jsonData = JSON.stringify(listOfObjects, null, "\t");
         let outputEl = document.getElementById(outputId);
         let outputData = "";
         outputEl.innerText = jsonData;

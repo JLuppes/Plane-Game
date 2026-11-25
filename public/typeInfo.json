@@ -4,13 +4,7 @@
     "name": "Game Info",
     "fields": [
       { "name": "gameName", "type": "string", "default": "Plane Game" },
-      { "name": "authorName", "type": "string", "default": "Friendo Dunwoody" },
-      {
-        "name": "age",
-        "type": "number",
-        "default": 99,
-        "constraints": { "min": 1, "max": 99 }
-      }
+      { "name": "authorName", "type": "string", "default": "Friendo Dunwoody" }
     ]
   },
   {
@@ -20,12 +14,13 @@
       { "name": "name", "type": "string" },
       { "name": "powerLevel", "type": "number" },
       { "name": "frame", "type": "number" },
-      { "name": "spriteSheet", "type": "string" },
+      { "name": "tileSheet", "type": "string" },
       { "name": "autoUse", "type": "boolean" },
       { "name": "gamePropertyOverwrites", "type": "object" },
       { "name": "gamePropertyMultipliers", "type": "object" },
       { "name": "gamePropertyAdditions", "type": "object" },
-      { "name": "duration", "type": "number" }
+      { "name": "duration", "type": "number" },
+      { "name": "tileSize", "type": "number" }
     ]
   },
   {
@@ -33,7 +28,62 @@
     "name": "Enemy",
     "fields": [
       { "name": "enemyName", "type": "string" },
-      { "name": "otherstuff", "type": "string" }
+      { "name": "powerLevel", "type": "number" },
+      { "name": "tileSheet", "type": "number" },
+      { "name": "startHealth", "type": "number" },
+      { "name": "scoreValue", "type": "number" },
+      { "name": "chasePlayer", "type": "boolean" },
+      { "name": "chaseStyle", "type": "string" },
+      { "name": "shootPlayer", "type": "boolean" },
+      { "name": "shootStyle", "type": "string" },
+      { "name": "handleSpeed", "type": "number" },
+      { "name": "maxXSpeed", "type": "number" },
+      { "name": "shootPattern", "type": "list" },
+      { "name": "shootDamage", "type": "number" },
+      { "name": "crashDamage", "type": "number" },
+      { "name": "bulletSpeed", "type": "number" },
+      { "name": "fleetTime", "type": "number" },
+      { "name": "bulletFrame", "type": "number" },
+      { "name": "bulletSpriteSheet", "type": "string" }
+    ]
+  },
+  {
+    "type": "gameProperties",
+    "name": "Game Properties",
+    "fields": [
+      { "name": "difficulty", "type": "number" },
+      { "name": "speedToDifficultyScale", "type": "number" },
+      { "name": "score", "type": "number" },
+      { "name": "startScore", "type": "number" },
+      { "name": "startHealth", "type": "number" },
+      { "name": "startLives", "type": "number" },
+      { "name": "livesDisplayMax", "type": "number" },
+      { "name": "startSpeed", "type": "number" },
+      { "name": "speedScoreFactor", "type": "number" },
+      { "name": "speedIncreaseFactor", "type": "number" },
+      { "name": "enemySpawnRate", "type": "number" },
+      { "name": "powerupSpawnRate", "type": "number" },
+      { "name": "slowdownFactor", "type": "number" },
+      { "name": "powerupCooldown", "type": "number" },
+      { "name": "playerLives", "type": "number" },
+      { "name": "playerDamage", "type": "number" },
+      { "name": "playerShootSpeed", "type": "number" },
+      { "name": "invincibleTimeDie", "type": "number" },
+      { "name": "invincibleTimeHit", "type": "number" },
+      { "name": "friendlyFire", "type": "boolean" },
+      { "name": "playerBulletFrame", "type": "number" },
+      { "name": "playerBulletSpriteSheet", "type": "string" }
+    ]
+  },
+  {
+    "type": "tileSheets",
+    "name": "Tile Sheets",
+    "fields": [
+      { "name": "general" },
+      { "name": "emojis" },
+      { "name": "input" },
+      { "name": "ships" },
+      { "name": "custom" }
     ]
   }
 ]
