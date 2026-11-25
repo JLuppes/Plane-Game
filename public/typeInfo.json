@@ -13,7 +13,7 @@
         "name": "authorName",
         "type": "string",
         "default": "Friendo Dunwoody",
-        "info": "The name of the author that should be shown on the title scree"
+        "info": "The name of the author that should be shown on the title screen"
       }
     ]
   },
@@ -21,71 +21,279 @@
     "type": "powerups",
     "name": "Power Up",
     "fields": [
-      { "name": "name", "type": "string", "info": "" },
-      { "name": "powerLevel", "type": "number", "info": "" },
-      { "name": "frame", "type": "number", "info": "" },
-      { "name": "spriteSheet", "type": "string", "info": "" },
-      { "name": "autoUse", "type": "boolean", "info": "" },
-      { "name": "gamePropertyOverwrites", "type": "object", "info": "" },
-      { "name": "gamePropertyMultipliers", "type": "object", "info": "" },
-      { "name": "gamePropertyAdditions", "type": "object", "info": "" },
-      { "name": "duration", "type": "number", "info": "" },
-      { "name": "tileSize", "type": "number", "info": "" }
+      {
+        "name": "name",
+        "type": "string",
+        "info": "Name of the PowerUp in the game"
+      },
+      {
+        "name": "powerLevel",
+        "type": "number",
+        "info": "Higher power level decreases spawn rate until higher difficulty is reached"
+      },
+      {
+        "name": "frame",
+        "type": "number",
+        "info": "Which frame on the sprite sheet to use for the icon"
+      },
+      {
+        "name": "spriteSheet",
+        "type": "string",
+        "info": "Name of the sprite sheet to get the icon from"
+      },
+      {
+        "name": "autoUse",
+        "type": "boolean",
+        "info": "Should the PowerUp get used as soon as it's picked up?"
+      },
+      {
+        "name": "gamePropertyOverwrites",
+        "type": "object",
+        "info": "Properties that should be completely overwritten by the given value"
+      },
+      {
+        "name": "gamePropertyMultipliers",
+        "type": "object",
+        "info": "Properties that should be multiplied by the given value"
+      },
+      {
+        "name": "gamePropertyAdditions",
+        "type": "object",
+        "info": "Properties that should be added to by the given value (can be negative)"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "info": "How long should the PowerUp last? (0 or empty for infinite)"
+      },
+      {
+        "name": "tileSize",
+        "type": "number",
+        "info": "How many pixels wide is a sprite on the sprite sheet?"
+      }
     ]
   },
   {
     "type": "enemies",
     "name": "Enemy",
     "fields": [
-      { "name": "enemyName", "type": "string", "info": "" },
-      { "name": "powerLevel", "type": "number", "info": "" },
-      { "name": "enemySize", "type": "number", "info": "" },
-      { "name": "frame", "type": "number", "info": "" },
-      { "name": "tileSheet", "type": "string", "info": "" },
-      { "name": "startHealth", "type": "number", "info": "" },
-      { "name": "scoreValue", "type": "number", "info": "" },
-      { "name": "chasePlayer", "type": "boolean", "info": "" },
-      { "name": "chaseStyle", "type": "string", "info": "" },
-      { "name": "chaseDistance", "type": "number", "info": "" },
-      { "name": "shootPlayer", "type": "boolean", "info": "" },
-      { "name": "shootStyle", "type": "string", "info": "" },
-      { "name": "handleSpeed", "type": "number", "info": "" },
-      { "name": "maxXSpeed", "type": "number", "info": "" },
-      { "name": "shootPattern", "type": "list", "info": "" },
-      { "name": "shootDamage", "type": "number", "info": "" },
-      { "name": "crashDamage", "type": "number", "info": "" },
-      { "name": "bulletSpeed", "type": "number", "info": "" },
-      { "name": "fleeTime", "type": "number", "info": "" },
-      { "name": "bulletFrame", "type": "number", "info": "" },
-      { "name": "bulletSpriteSheet", "type": "string", "info": "" }
+      { "name": "enemyName", "type": "string", "info": "Name of the enemy" },
+      {
+        "name": "powerLevel",
+        "type": "number",
+        "info": "Higher power level decreases spawn rate until higher difficulty is reached"
+      },
+      {
+        "name": "enemySize",
+        "type": "number",
+        "info": "How large should the enemy appear in the game?"
+      },
+      {
+        "name": "frame",
+        "type": "number",
+        "info": "What frame of the sprite sheet should be used for the enemy?"
+      },
+      {
+        "name": "tileSheet",
+        "type": "string",
+        "info": "Name of the sprite sheet to get the enemy sprite from"
+      },
+      {
+        "name": "startHealth",
+        "type": "number",
+        "info": "How much health should the enemy start with?"
+      },
+      {
+        "name": "scoreValue",
+        "type": "number",
+        "info": "How many points is the defeated enemy worth?"
+      },
+      {
+        "name": "chasePlayer",
+        "type": "boolean",
+        "info": "Should the enemy chase the player?"
+      },
+      {
+        "name": "chaseStyle",
+        "type": "string",
+        "info": "What style of chase should the enemy use?"
+      },
+      {
+        "name": "chaseDistance",
+        "type": "number",
+        "info": "How far away should the enemy try to stay?"
+      },
+      {
+        "name": "shootPlayer",
+        "type": "boolean",
+        "info": "Should the enemy shoot at the player?"
+      },
+      {
+        "name": "shootStyle",
+        "type": "string",
+        "info": "What type of shooting should the enemy use?"
+      },
+      {
+        "name": "handleSpeed",
+        "type": "number",
+        "info": "How quickly can the enemy change direction while maneuvering?"
+      },
+      {
+        "name": "maxXSpeed",
+        "type": "number",
+        "info": "How fast can the enemy go, side-to-side?"
+      },
+      {
+        "name": "shootPattern",
+        "type": "list",
+        "info": "A comma-separated list of delays between shots"
+      },
+      {
+        "name": "shootDamage",
+        "type": "number",
+        "info": "How much damage does the enemy do with their shots?"
+      },
+      {
+        "name": "crashDamage",
+        "type": "number",
+        "info": "How much damage does the enemy do when they crash into the player?"
+      },
+      {
+        "name": "bulletSpeed",
+        "type": "number",
+        "info": "How fast does the enemy's bullets move?"
+      },
+      {
+        "name": "fleeTime",
+        "type": "number",
+        "info": "How long should the enemy stick around before they run away?"
+      },
+      {
+        "name": "bulletFrame",
+        "type": "number",
+        "info": "What frame of the sprite sheet should the enemy use for their bullets?"
+      },
+      {
+        "name": "bulletSpriteSheet",
+        "type": "string",
+        "info": "What sheet should the enemy get the icon for their bullets from?"
+      }
     ]
   },
   {
     "type": "gameProperties",
     "name": "Game Properties",
     "fields": [
-      { "name": "difficulty", "type": "number", "info": "" },
-      { "name": "speedToDifficultyScale", "type": "number", "info": "" },
-      { "name": "score", "type": "number", "info": "" },
-      { "name": "startScore", "type": "number", "info": "" },
-      { "name": "startHealth", "type": "number", "info": "" },
-      { "name": "startLives", "type": "number", "info": "" },
-      { "name": "livesDisplayMax", "type": "number", "info": "" },
-      { "name": "startSpeed", "type": "number", "info": "" },
-      { "name": "speedScoreFactor", "type": "number", "info": "" },
-      { "name": "speedIncreaseFactor", "type": "number", "info": "" },
-      { "name": "enemySpawnRate", "type": "number", "info": "" },
-      { "name": "powerupSpawnRate", "type": "number", "info": "" },
-      { "name": "slowdownFactor", "type": "number", "info": "" },
-      { "name": "powerupCooldown", "type": "number", "info": "" },
-      { "name": "playerLives", "type": "number", "info": "" },
-      { "name": "playerDamage", "type": "number", "info": "" },
-      { "name": "playerShootSpeed", "type": "number", "info": "" },
-      { "name": "invincibleTimeDie", "type": "number", "info": "" },
-      { "name": "invincibleTimeHit", "type": "number", "info": "" },
-      { "name": "friendlyFire", "type": "boolean", "info": "" },
-      { "name": "playerBulletFrame", "type": "number", "info": "" },
-      { "name": "playerBulletSpriteSheet", "type": "string", "info": "" }
+      {
+        "name": "difficulty",
+        "type": "number",
+        "info": "The current difficulty of the game. Determines the power level of enemies and PowerUps to spawn."
+      },
+      {
+        "name": "speedToDifficultyScale",
+        "type": "number",
+        "info": "How fast should difficulty go up as speed goes up?"
+      },
+      {
+        "name": "score",
+        "type": "number",
+        "info": "The player's current score"
+      },
+      {
+        "name": "startScore",
+        "type": "number",
+        "info": "The score the player starts with after game over."
+      },
+      {
+        "name": "startHealth",
+        "type": "number",
+        "info": "How much health should the player start with after game over?"
+      },
+      {
+        "name": "startLives",
+        "type": "number",
+        "info": "How many lives should the player start with after game over?"
+      },
+      {
+        "name": "livesDisplayMax",
+        "type": "number",
+        "info": "How many lives should display before switching to a number?"
+      },
+      {
+        "name": "startSpeed",
+        "type": "number",
+        "info": "What speed should the game start at after game over?"
+      },
+      {
+        "name": "speedScoreFactor",
+        "type": "number",
+        "info": "How many points should the player get based on their speed?"
+      },
+      {
+        "name": "speedIncreaseFactor",
+        "type": "number",
+        "info": "How fast should game speed increase over time?"
+      },
+      {
+        "name": "enemySpawnRate",
+        "type": "number",
+        "info": "How quickly should new enemies spawn?"
+      },
+      {
+        "name": "powerupSpawnRate",
+        "type": "number",
+        "info": "How quickly should new PowerUps spawn?"
+      },
+      {
+        "name": "slowdownFactor",
+        "type": "number",
+        "info": "How quickly does the player slow down after moving? (Not applicable in direct control mode)"
+      },
+      {
+        "name": "powerupCooldown",
+        "type": "number",
+        "info": "How long to wait after a PowerUp spawns before allowing a new one to spawn?"
+      },
+      {
+        "name": "playerLives",
+        "type": "number",
+        "info": "The player's current number of lives"
+      },
+      {
+        "name": "playerDamage",
+        "type": "number",
+        "info": "The player's current amount of damage per bullet"
+      },
+      {
+        "name": "playerShootSpeed",
+        "type": "number",
+        "info": "How long to wait after shooting before the player can shoot again?"
+      },
+      {
+        "name": "invincibleTimeDie",
+        "type": "number",
+        "info": "How long should the player be invincible after dieing?"
+      },
+      {
+        "name": "invincibleTimeHit",
+        "type": "number",
+        "info": "How long should the player be invincible after getting hit?"
+      },
+      {
+        "name": "friendlyFire",
+        "type": "boolean",
+        "info": "Should enemies be able to shoot each other?"
+      },
+      {
+        "name": "playerBulletFrame",
+        "type": "number",
+        "info": "Which frame on the sprite sheet should the player's bullets use?"
+      },
+      {
+        "name": "playerBulletSpriteSheet",
+        "type": "string",
+        "info": "Which sprite sheet should the player's bullets come from?"
+      }
     ]
   },
   {
