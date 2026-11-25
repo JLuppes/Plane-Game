@@ -14,7 +14,7 @@
       { "name": "name", "type": "string" },
       { "name": "powerLevel", "type": "number" },
       { "name": "frame", "type": "number" },
-      { "name": "tileSheet", "type": "string" },
+      { "name": "spriteSheet", "type": "string" },
       { "name": "autoUse", "type": "boolean" },
       { "name": "gamePropertyOverwrites", "type": "object" },
       { "name": "gamePropertyMultipliers", "type": "object" },
@@ -29,11 +29,14 @@
     "fields": [
       { "name": "enemyName", "type": "string" },
       { "name": "powerLevel", "type": "number" },
-      { "name": "tileSheet", "type": "number" },
+      { "name": "enemySize", "type": "number" },
+      { "name": "frame", "type": "number" },
+      { "name": "tileSheet", "type": "string" },
       { "name": "startHealth", "type": "number" },
       { "name": "scoreValue", "type": "number" },
       { "name": "chasePlayer", "type": "boolean" },
       { "name": "chaseStyle", "type": "string" },
+      { "name": "chaseDistance", "type": "number" },
       { "name": "shootPlayer", "type": "boolean" },
       { "name": "shootStyle", "type": "string" },
       { "name": "handleSpeed", "type": "number" },
@@ -42,7 +45,7 @@
       { "name": "shootDamage", "type": "number" },
       { "name": "crashDamage", "type": "number" },
       { "name": "bulletSpeed", "type": "number" },
-      { "name": "fleetTime", "type": "number" },
+      { "name": "fleeTime", "type": "number" },
       { "name": "bulletFrame", "type": "number" },
       { "name": "bulletSpriteSheet", "type": "string" }
     ]
